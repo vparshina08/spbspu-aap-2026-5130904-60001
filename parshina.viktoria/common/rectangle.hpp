@@ -1,14 +1,15 @@
-#ifndef XQUARE_HPP
-#define XQUARE_HPP
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
 
 #include "shape.hpp"
 
 namespace parshina
 {
-  class Xquare: public Shape
+  class Rectangle: public Shape
   {
   public:
-    Xquare(const point_t & pos, double diagonal);
+    explicit Rectangle(const rectangle_t & rect);
+    Shape * clone() const override;
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
@@ -17,8 +18,7 @@ namespace parshina
     void scale(double coef) override;
 
   private:
-    point_t pos_;
-    double diagonal_;
+    rectangle_t rect_;
   };
 }
 
